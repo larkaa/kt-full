@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>keytremor · your laptop is listening</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-phase="connecting">
+<header class="bar">
+  <div class="brand"><span class="mark" aria-hidden="true"></span>keytremor</div>
+  <p class="status" id="status" role="status">connecting to the motion sensor…</p>
+  <p class="rate" id="rate" aria-label="sensor rate"></p>
+</header>
+
+<section class="scope" aria-label="Live motion sensor trace">
+  <canvas id="trace"></canvas>
+  <p class="scope-label">MOTION SENSOR · LIVE · <span id="scale">±20 mg</span></p>
+</section>
+
+<main>
+  <!-- 1. calibration -->
+  <section class="panel" id="calibrate" hidden>
+    <div class="step"><span class="step-n">1/2</span> Teach it your typing</div>
+    <h1 class="lede">Type the line below. The sensor is learning what each of your keys feels like.</h1>
+    <div class="prompt" id="prompt" aria-live="off"></div>
+    <div class="hud" aria-live="off">
+      <div><p class="hud-n" id="wpm">0</p><p class="hud-l">wpm</p></div>
+      <div><p class="hud-n" id="best">0</p><p class="hud-l">best wpm</p></div>
+      <div><p class="hud-n" id="typAcc">–</p><p class="hud-l">accuracy</p></div>
+      <div><p class="hud-n" id="streak">0</p><p class="hud-l">streak</p></div>
+    </div>
+    <div class="cal-foot">
+      <div class="meter"><div class="meter-mark" aria-hidden="true"></div><div class="meter-fill" id="calFill"></div></div>
+      <p class="count"><span id="calTime">0:00</span> typed · <span id="calNote">3 min to unlock</span></p>
+      <button class="primary" id="trainBtn" disabled>Train on my typing</button>
+    </div>
+    <p class="hint">Type normally, mistakes and all, in the position you will play in. 3 minutes unlocks the game; 15 minutes reads you much better. Pauses do not count.</p>
+  </section>
+
+  <!-- 2. training -->
+  <section class="panel" id="training" hidden>
+    <div class="step"><span class="step-n">2/2</span> Learning</div>
+    <h1 class="lede" id="trainText">Training a neural network on your keystrokes…</h1>
+    <div class="meter indeterminate"><div class="meter-fill"></div></div>
+    <p class="hint">Runs on this Mac. Nothing leaves it.</p>
+  </section>
+
+  <!-- 3. play -->
+  <section class="panel" id="play" hidden>
+    <div class="readout">
+      <div class="rows">
+        <div class="strip" id="strip" aria-label="Last keystrokes: what you typed above, what the sensor read below">
+          <div class="strip-labels"><p class="row-label">You typed</p><p class="row-label">Sensor read</p></div>
+          <div class="cols" id="cols"></div>
+        </div>
+        <div class="row">
+          <p class="row-label">The sensor's reading, cleaned up by a language model</p>
+          <p class="line lm" id="lmLine"></p>
+        </div>
+      </div>
+      <aside class="score" aria-live="polite">
+        <p class="big"><span id="acc">–</span><span class="pct">%</span></p>
+        <p class="score-label">of your keys read from vibrations alone</p>
+        <dl class="stats">
+          <div><dt>keys</dt><dd id="nKeys">0</dd></div>
+          <div><dt>in top 3</dt><dd id="top3">–</dd></div>
+          <div><dt>wpm</dt><dd id="playWpm">0</dd></div>
+          <div><dt>guessing</dt><dd>3%</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <div class="kb" id="kb" aria-hidden="true"></div>
+    <div class="play-foot">
+      <p class="honest" id="honest">Key timing comes from your keyboard. Which key it was comes from the motion sensor only.</p>
+      <div class="actions">
+        <button class="ghost" id="clearBtn">Clear</button>
+        <button class="ghost" id="moreBtn">Teach it more</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="error" id="error" role="alert" hidden></p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

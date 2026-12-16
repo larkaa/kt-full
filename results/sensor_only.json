@@ -1,0 +1,542 @@
+{
+ "generated": "2026-12-14T23:34:27+00:00",
+ "model": "rescnn+aug",
+ "arm": "accel+gyro",
+ "seeds": 3,
+ "sessions": [
+  "owner/atk-20261125-183038-lap",
+  "owner/atk-20261125-191607-lap",
+  "owner/atk-20261125-191945-lap",
+  "owner/atk-20261125-192308-lap",
+  "owner/atk-20261125-192659-towel",
+  "owner/atk-20261125-193130-desk",
+  "owner/atk-20261125-193503-desk"
+ ],
+ "match_tolerance_ms": 40.0,
+ "oracle_eval_word_accuracy": {
+  "words": 446,
+  "chars": 2424,
+  "lm": 0.6928251121076233,
+  "cer_lm": 0.12128712871287128,
+  "lines": 42,
+  "lines_skipped": 84,
+  "flat_corpora": [
+   "v2"
+  ],
+  "raw": 0.16591928251121077,
+  "cer": 0.3263201320132013,
+  "lm_chars": 0.672645739910314,
+  "cer_lm_chars": 0.12953795379537955,
+  "char_accuracy_lm": 0.8787128712871287
+ },
+ "oracle": {
+  "char_accuracy_lm": 0.8787128712871287,
+  "char_accuracy_raw": 0.6736798679867987,
+  "word_accuracy_lm": 0.6928251121076233,
+  "lines": 42,
+  "chars": 2424,
+  "keystrokes_used": 2704,
+  "per_session": {
+   "owner/atk-20261125-183038-lap": {
+    "char_accuracy_lm": 0.8179190751445087,
+    "char_accuracy_raw": 0.5057803468208093,
+    "word_accuracy_lm": 0.5625,
+    "lines": 6,
+    "chars": 346,
+    "keystrokes_used": 380
+   },
+   "owner/atk-20261125-191607-lap": {
+    "char_accuracy_lm": 0.9570200573065902,
+    "char_accuracy_raw": 0.7765042979942693,
+    "word_accuracy_lm": 0.835820895522388,
+    "lines": 6,
+    "chars": 349,
+    "keystrokes_used": 385
+   },
+   "owner/atk-20261125-191945-lap": {
+    "char_accuracy_lm": 0.9568965517241379,
+    "char_accuracy_raw": 0.7931034482758621,
+    "word_accuracy_lm": 0.8260869565217391,
+    "lines": 6,
+    "chars": 348,
+    "keystrokes_used": 364
+   },
+   "owner/atk-20261125-192308-lap": {
+    "char_accuracy_lm": 0.9111111111111111,
+    "char_accuracy_raw": 0.6916666666666667,
+    "word_accuracy_lm": 0.746268656716418,
+    "lines": 6,
+    "chars": 360,
+    "keystrokes_used": 410
+   },
+   "owner/atk-20261125-192659-towel": {
+    "char_accuracy_lm": 0.8294117647058823,
+    "char_accuracy_raw": 0.5529411764705883,
+    "word_accuracy_lm": 0.6129032258064516,
+    "lines": 6,
+    "chars": 340,
+    "keystrokes_used": 380
+   },
+   "owner/atk-20261125-193130-desk": {
+    "char_accuracy_lm": 0.8656716417910448,
+    "char_accuracy_raw": 0.6686567164179105,
+    "word_accuracy_lm": 0.6842105263157895,
+    "lines": 6,
+    "chars": 335,
+    "keystrokes_used": 391
+   },
+   "owner/atk-20261125-193503-desk": {
+    "char_accuracy_lm": 0.8092485549132948,
+    "char_accuracy_raw": 0.7225433526011561,
+    "word_accuracy_lm": 0.55,
+    "lines": 6,
+    "chars": 346,
+    "keystrokes_used": 394
+   }
+  },
+  "char_accuracy_lm_min": 0.8092485549132948,
+  "char_accuracy_lm_max": 0.9570200573065902
+ },
+ "sensor": {
+  "char_accuracy_lm": 0.3910891089108911,
+  "char_accuracy_raw": 0.3613861386138614,
+  "word_accuracy_lm": 0.13452914798206278,
+  "lines": 42,
+  "chars": 2424,
+  "keystrokes_used": 2782,
+  "per_session": {
+   "owner/atk-20261125-183038-lap": {
+    "char_accuracy_lm": 0.3179190751445087,
+    "char_accuracy_raw": 0.2543352601156069,
+    "word_accuracy_lm": 0.109375,
+    "lines": 6,
+    "chars": 346,
+    "keystrokes_used": 414
+   },
+   "owner/atk-20261125-191607-lap": {
+    "char_accuracy_lm": 0.3237822349570201,
+    "char_accuracy_raw": 0.32951289398280803,
+    "word_accuracy_lm": 0.1044776119402985,
+    "lines": 6,
+    "chars": 349,
+    "keystrokes_used": 449
+   },
+   "owner/atk-20261125-191945-lap": {
+    "char_accuracy_lm": 0.4655172413793104,
+    "char_accuracy_raw": 0.46264367816091956,
+    "word_accuracy_lm": 0.15942028985507245,
+    "lines": 6,
+    "chars": 348,
+    "keystrokes_used": 356
+   },
+   "owner/atk-20261125-192308-lap": {
+    "char_accuracy_lm": 0.4805555555555555,
+    "char_accuracy_raw": 0.4083333333333333,
+    "word_accuracy_lm": 0.1791044776119403,
+    "lines": 6,
+    "chars": 360,
+    "keystrokes_used": 417
+   },
+   "owner/atk-20261125-192659-towel": {
+    "char_accuracy_lm": 0.3764705882352941,
+    "char_accuracy_raw": 0.2941176470588235,
+    "word_accuracy_lm": 0.12903225806451613,
+    "lines": 6,
+    "chars": 340,
+    "keystrokes_used": 349
+   },
+   "owner/atk-20261125-193130-desk": {
+    "char_accuracy_lm": 0.4238805970149254,
+    "char_accuracy_raw": 0.3791044776119403,
+    "word_accuracy_lm": 0.17543859649122806,
+    "lines": 6,
+    "chars": 335,
+    "keystrokes_used": 374
+   },
+   "owner/atk-20261125-193503-desk": {
+    "char_accuracy_lm": 0.34682080924855496,
+    "char_accuracy_raw": 0.3988439306358381,
+    "word_accuracy_lm": 0.08333333333333333,
+    "lines": 6,
+    "chars": 346,
+    "keystrokes_used": 423
+   }
+  },
+  "char_accuracy_lm_min": 0.3179190751445087,
+  "char_accuracy_lm_max": 0.4805555555555555
+ },
+ "detection": {
+  "precision": 0.7138222685667941,
+  "recall": 0.7502435460301997,
+  "f1": 0.731579884818619,
+  "tp": 6161,
+  "detected": 8631,
+  "truth": 8212,
+  "tp_40ms_after_offset": 6082,
+  "prose_true_keys": 2704,
+  "prose_detected": 2782,
+  "per_session_f1": {
+   "owner/atk-20261125-183038-lap": 0.7186991869918699,
+   "owner/atk-20261125-191607-lap": 0.7153053132434576,
+   "owner/atk-20261125-191945-lap": 0.7193507048269969,
+   "owner/atk-20261125-192308-lap": 0.727345629510826,
+   "owner/atk-20261125-192659-towel": 0.7266251113089938,
+   "owner/atk-20261125-193130-desk": 0.7654530059271804,
+   "owner/atk-20261125-193503-desk": 0.7493796526054589
+  }
+ },
+ "top1": {
+  "oracle": 0.6787627861665855,
+  "matched_detections": 0.5804011838211115,
+  "matched_keys_oracle_windows": 0.7015784281486354,
+  "oracle_n": 8212,
+  "oracle_hits": 5574,
+  "matched_n": 6082,
+  "matched_hits": 3530,
+  "matched_oracle_hits": 4267
+ },
+ "per_session": {
+  "owner/atk-20261125-183038-lap": {
+   "calibration": {
+    "k": 1.0,
+    "refractory_ms": 50.0,
+    "offset_ms": -12.057874999996443,
+    "train_precision": 0.7211972119721197,
+    "train_recall": 0.7468157373337108,
+    "train_f1": 0.7337829381909198
+   },
+   "oracle": {
+    "lines": 6,
+    "words": 64,
+    "word_hits_lm": 36,
+    "chars": 346,
+    "edits_lm": 63,
+    "edits_raw": 171,
+    "keystrokes_used": 380
+   },
+   "sensor": {
+    "lines": 6,
+    "words": 64,
+    "word_hits_lm": 7,
+    "chars": 346,
+    "edits_lm": 236,
+    "edits_raw": 258,
+    "keystrokes_used": 414
+   },
+   "detection": {
+    "tp": 884,
+    "detected": 1314,
+    "truth": 1146,
+    "tp_40ms_after_offset": 898,
+    "prose_true_keys": 380,
+    "prose_detected": 414
+   },
+   "top1": {
+    "oracle_n": 1146,
+    "oracle_hits": 635,
+    "matched_n": 898,
+    "matched_hits": 396,
+    "matched_oracle_hits": 498
+   },
+   "timing_error_ms_p25_p50_p75": [
+    -18.115843499995066,
+    -6.91522899999919,
+    -2.31052074999738
+   ]
+  },
+  "owner/atk-20261125-191607-lap": {
+   "calibration": {
+    "k": 1.0,
+    "refractory_ms": 50.0,
+    "offset_ms": -12.499625000003789,
+    "train_precision": 0.7225886232481451,
+    "train_recall": 0.7466988499219083,
+    "train_f1": 0.7344459185811046
+   },
+   "oracle": {
+    "lines": 6,
+    "words": 67,
+    "word_hits_lm": 56,
+    "chars": 349,
+    "edits_lm": 15,
+    "edits_raw": 78,
+    "keystrokes_used": 385
+   },
+   "sensor": {
+    "lines": 6,
+    "words": 67,
+    "word_hits_lm": 7,
+    "chars": 349,
+    "edits_lm": 236,
+    "edits_raw": 234,
+    "keystrokes_used": 449
+   },
+   "detection": {
+    "tp": 902,
+    "detected": 1353,
+    "truth": 1169,
+    "tp_40ms_after_offset": 904,
+    "prose_true_keys": 385,
+    "prose_detected": 449
+   },
+   "top1": {
+    "oracle_n": 1169,
+    "oracle_hits": 872,
+    "matched_n": 904,
+    "matched_hits": 565,
+    "matched_oracle_hits": 701
+   },
+   "timing_error_ms_p25_p50_p75": [
+    -15.844031749999488,
+    -6.532750499992801,
+    -1.6364587499921868
+   ]
+  },
+  "owner/atk-20261125-191945-lap": {
+   "calibration": {
+    "k": 1.0,
+    "refractory_ms": 50.0,
+    "offset_ms": -12.650875000005612,
+    "train_precision": 0.7145351961311123,
+    "train_recall": 0.7536129215075092,
+    "train_f1": 0.7335539925527513
+   },
+   "oracle": {
+    "lines": 6,
+    "words": 69,
+    "word_hits_lm": 57,
+    "chars": 348,
+    "edits_lm": 15,
+    "edits_raw": 72,
+    "keystrokes_used": 364
+   },
+   "sensor": {
+    "lines": 6,
+    "words": 69,
+    "word_hits_lm": 11,
+    "chars": 348,
+    "edits_lm": 186,
+    "edits_raw": 187,
+    "keystrokes_used": 356
+   },
+   "detection": {
+    "tp": 842,
+    "detected": 1187,
+    "truth": 1154,
+    "tp_40ms_after_offset": 818,
+    "prose_true_keys": 364,
+    "prose_detected": 356
+   },
+   "top1": {
+    "oracle_n": 1154,
+    "oracle_hits": 908,
+    "matched_n": 818,
+    "matched_hits": 552,
+    "matched_oracle_hits": 664
+   },
+   "timing_error_ms_p25_p50_p75": [
+    -12.914395499992848,
+    -5.5247500000064065,
+    0.7618642500091255
+   ]
+  },
+  "owner/atk-20261125-192308-lap": {
+   "calibration": {
+    "k": 1.0,
+    "refractory_ms": 50.0,
+    "offset_ms": -13.342125000001204,
+    "train_precision": 0.7131803990769648,
+    "train_recall": 0.7525064451446577,
+    "train_f1": 0.7323158408251446
+   },
+   "oracle": {
+    "lines": 6,
+    "words": 67,
+    "word_hits_lm": 50,
+    "chars": 360,
+    "edits_lm": 32,
+    "edits_raw": 111,
+    "keystrokes_used": 410
+   },
+   "sensor": {
+    "lines": 6,
+    "words": 67,
+    "word_hits_lm": 12,
+    "chars": 360,
+    "edits_lm": 187,
+    "edits_raw": 213,
+    "keystrokes_used": 417
+   },
+   "detection": {
+    "tp": 907,
+    "detected": 1264,
+    "truth": 1230,
+    "tp_40ms_after_offset": 899,
+    "prose_true_keys": 410,
+    "prose_detected": 417
+   },
+   "top1": {
+    "oracle_n": 1230,
+    "oracle_hits": 874,
+    "matched_n": 899,
+    "matched_hits": 540,
+    "matched_oracle_hits": 649
+   },
+   "timing_error_ms_p25_p50_p75": [
+    -10.25481249999416,
+    -4.733125000015548,
+    7.343708500002322
+   ]
+  },
+  "owner/atk-20261125-192659-towel": {
+   "calibration": {
+    "k": 1.0,
+    "refractory_ms": 50.0,
+    "offset_ms": -14.4242289999994,
+    "train_precision": 0.7076658281477558,
+    "train_recall": 0.7588018171493469,
+    "train_f1": 0.7323422621086524
+   },
+   "oracle": {
+    "lines": 6,
+    "words": 62,
+    "word_hits_lm": 38,
+    "chars": 340,
+    "edits_lm": 58,
+    "edits_raw": 152,
+    "keystrokes_used": 380
+   },
+   "sensor": {
+    "lines": 6,
+    "words": 62,
+    "word_hits_lm": 8,
+    "chars": 340,
+    "edits_lm": 212,
+    "edits_raw": 240,
+    "keystrokes_used": 349
+   },
+   "detection": {
+    "tp": 816,
+    "detected": 1078,
+    "truth": 1168,
+    "tp_40ms_after_offset": 757,
+    "prose_true_keys": 380,
+    "prose_detected": 349
+   },
+   "top1": {
+    "oracle_n": 1168,
+    "oracle_hits": 625,
+    "matched_n": 757,
+    "matched_hits": 335,
+    "matched_oracle_hits": 420
+   },
+   "timing_error_ms_p25_p50_p75": [
+    -3.6711040000056983,
+    1.5146880000003193,
+    14.716313000008086
+   ]
+  },
+  "owner/atk-20261125-193130-desk": {
+   "calibration": {
+    "k": 1.0,
+    "refractory_ms": 50.0,
+    "offset_ms": -15.149207999996861,
+    "train_precision": 0.7054482018250134,
+    "train_recall": 0.7479015507184521,
+    "train_f1": 0.7260548304675092
+   },
+   "oracle": {
+    "lines": 6,
+    "words": 57,
+    "word_hits_lm": 39,
+    "chars": 335,
+    "edits_lm": 45,
+    "edits_raw": 111,
+    "keystrokes_used": 391
+   },
+   "sensor": {
+    "lines": 6,
+    "words": 57,
+    "word_hits_lm": 10,
+    "chars": 335,
+    "edits_lm": 193,
+    "edits_raw": 208,
+    "keystrokes_used": 374
+   },
+   "detection": {
+    "tp": 904,
+    "detected": 1179,
+    "truth": 1183,
+    "tp_40ms_after_offset": 901,
+    "prose_true_keys": 391,
+    "prose_detected": 374
+   },
+   "top1": {
+    "oracle_n": 1183,
+    "oracle_hits": 824,
+    "matched_n": 901,
+    "matched_hits": 555,
+    "matched_oracle_hits": 668
+   },
+   "timing_error_ms_p25_p50_p75": [
+    -3.85516699999755,
+    6.306708000010985,
+    10.04774899999461
+   ]
+  },
+  "owner/atk-20261125-193503-desk": {
+   "calibration": {
+    "k": 1.0,
+    "refractory_ms": 50.0,
+    "offset_ms": -15.019624999993653,
+    "train_precision": 0.7125423728813559,
+    "train_recall": 0.7453900709219858,
+    "train_f1": 0.7285961871750435
+   },
+   "oracle": {
+    "lines": 6,
+    "words": 60,
+    "word_hits_lm": 33,
+    "chars": 346,
+    "edits_lm": 66,
+    "edits_raw": 96,
+    "keystrokes_used": 394
+   },
+   "sensor": {
+    "lines": 6,
+    "words": 60,
+    "word_hits_lm": 5,
+    "chars": 346,
+    "edits_lm": 226,
+    "edits_raw": 208,
+    "keystrokes_used": 423
+   },
+   "detection": {
+    "tp": 906,
+    "detected": 1256,
+    "truth": 1162,
+    "tp_40ms_after_offset": 905,
+    "prose_true_keys": 394,
+    "prose_detected": 423
+   },
+   "top1": {
+    "oracle_n": 1162,
+    "oracle_hits": 836,
+    "matched_n": 905,
+    "matched_hits": 587,
+    "matched_oracle_hits": 667
+   },
+   "timing_error_ms_p25_p50_p75": [
+    -4.851000000002159,
+    5.545916999992073,
+    9.255708999994283
+   ]
+  }
+ },
+ "runtime_s": 376.44040370796574,
+ "notes": [
+  "Prose prompt display times (shown -> next shown; last: submitted) group decoded text for scoring; they are driven by the Enter key, so line boundaries are still known. Keystroke count, order and Enter positions inside a line come from the IMU only.",
+  "Detector setting (k, refractory) = best pooled F1 on the 6 training sessions (phase0 grid); onset offset = median detected-keydown over training matches within +-40 ms.",
+  "An earlier run took the offset median over phase0 match window (-30,+80 ms), which is bimodal (onset ~-18 ms, second bump ~+50 ms); it gave sensor chars 0.370, matched top-1 0.545."
+ ]
+}

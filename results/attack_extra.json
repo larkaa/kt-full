@@ -1,0 +1,584 @@
+{
+ "synthetic": false,
+ "generated": "2026-12-08T15:17:40+00:00",
+ "os": "macOS 26.6.2",
+ "machine": "Mac17,3",
+ "model": "rescnn+aug",
+ "seeds": 3,
+ "lm_available": true,
+ "gyro_ablation": {
+  "scheme": "leave-one-session-out",
+  "arms": {
+   "accel": {
+    "sessions": [
+     "owner/atk-20261125-183038-lap",
+     "owner/atk-20261125-191607-lap",
+     "owner/atk-20261125-191945-lap",
+     "owner/atk-20261125-192308-lap",
+     "owner/atk-20261125-192659-towel",
+     "owner/atk-20261125-193130-desk",
+     "owner/atk-20261125-193503-desk"
+    ],
+    "keystrokes": 8212,
+    "folds": 7,
+    "seeds": 3,
+    "channels": 3,
+    "report": {
+     "overall": {
+      "n": 8212,
+      "top1": 0.38419386264003896,
+      "top3": 0.6390647832440332,
+      "balanced": 0.3193137223656362,
+      "chance": 0.14844130540672187,
+      "uniform_chance": 0.03225806451612903,
+      "classes": 31,
+      "classes_total": 31
+     },
+     "by_surface": {
+      "desk": {
+       "n": 2345,
+       "top1": 0.2255863539445629,
+       "top3": 0.4507462686567164,
+       "balanced": 0.16747446966667007,
+       "chance": 0.1373134328358209,
+       "uniform_chance": 0.03225806451612903,
+       "classes": 31,
+       "classes_total": 31
+      },
+      "lap": {
+       "n": 4699,
+       "top1": 0.48925303256011915,
+       "top3": 0.7603745477761226,
+       "balanced": 0.423705095684111,
+       "chance": 0.15556501383273036,
+       "uniform_chance": 0.03225806451612903,
+       "classes": 31,
+       "classes_total": 31
+      },
+      "towel": {
+       "n": 1168,
+       "top1": 0.2799657534246575,
+       "top3": 0.5291095890410958,
+       "balanced": 0.2127170789680474,
+       "chance": 0.1421232876712329,
+       "uniform_chance": 0.03225806451612903,
+       "classes": 31,
+       "classes_total": 31
+      }
+     },
+     "by_status": {
+      "ok": {
+       "n": 7161,
+       "top1": 0.36321742773355675
+      },
+      "typo": {
+       "n": 65,
+       "top1": 0.3230769230769231
+      },
+      "fixed": {
+       "n": 328,
+       "top1": 0.2774390243902439
+      },
+      "erased": {
+       "n": 99,
+       "top1": 0.3838383838383838
+      },
+      "backspace": {
+       "n": 433,
+       "top1": 0.7182448036951501
+      },
+      "enter": {
+       "n": 126,
+       "top1": 0.7380952380952381
+      }
+     },
+     "backspace": {
+      "n": 433,
+      "recall": 0.7182448036951501,
+      "precision": 0.6760869565217391
+     },
+     "enter": {
+      "n": 126,
+      "recall": 0.7380952380952381,
+      "precision": 0.744
+     },
+     "words": {
+      "words": 446,
+      "chars": 2424,
+      "lm": 0.34977578475336324,
+      "cer_lm": 0.445957095709571,
+      "lines": 42,
+      "lines_skipped": 84,
+      "flat_corpora": [
+       "v2"
+      ],
+      "raw": 0.03587443946188341,
+      "cer": 0.6225247524752475,
+      "lm_chars": 0.289237668161435,
+      "cer_lm_chars": 0.46410891089108913
+     },
+     "char_accuracy_lm": 0.554042904290429,
+     "char_accuracy_raw": 0.3774752475247525
+    }
+   },
+   "accel+gyro": {
+    "sessions": [
+     "owner/atk-20261125-183038-lap",
+     "owner/atk-20261125-191607-lap",
+     "owner/atk-20261125-191945-lap",
+     "owner/atk-20261125-192308-lap",
+     "owner/atk-20261125-192659-towel",
+     "owner/atk-20261125-193130-desk",
+     "owner/atk-20261125-193503-desk"
+    ],
+    "keystrokes": 8212,
+    "folds": 7,
+    "seeds": 3,
+    "channels": 6,
+    "report": {
+     "overall": {
+      "n": 8212,
+      "top1": 0.6787627861665855,
+      "top3": 0.8834632245494398,
+      "balanced": 0.6140653873807723,
+      "chance": 0.14844130540672187,
+      "uniform_chance": 0.03225806451612903,
+      "classes": 31,
+      "classes_total": 31
+     },
+     "by_surface": {
+      "desk": {
+       "n": 2345,
+       "top1": 0.7078891257995735,
+       "top3": 0.9040511727078892,
+       "balanced": 0.6556086791859685,
+       "chance": 0.1373134328358209,
+       "uniform_chance": 0.03225806451612903,
+       "classes": 31,
+       "classes_total": 31
+      },
+      "lap": {
+       "n": 4699,
+       "top1": 0.69993615662907,
+       "top3": 0.901681208767823,
+       "balanced": 0.6388329888486254,
+       "chance": 0.15556501383273036,
+       "uniform_chance": 0.03225806451612903,
+       "classes": 31,
+       "classes_total": 31
+      },
+      "towel": {
+       "n": 1168,
+       "top1": 0.5351027397260274,
+       "top3": 0.7688356164383562,
+       "balanced": 0.42055898340579684,
+       "chance": 0.1421232876712329,
+       "uniform_chance": 0.03225806451612903,
+       "classes": 31,
+       "classes_total": 31
+      }
+     },
+     "by_status": {
+      "ok": {
+       "n": 7161,
+       "top1": 0.6612204999301774
+      },
+      "typo": {
+       "n": 65,
+       "top1": 0.6153846153846154
+      },
+      "fixed": {
+       "n": 328,
+       "top1": 0.600609756097561
+      },
+      "erased": {
+       "n": 99,
+       "top1": 0.6767676767676768
+      },
+      "backspace": {
+       "n": 433,
+       "top1": 0.9653579676674365
+      },
+      "enter": {
+       "n": 126,
+       "top1": 0.9285714285714286
+      }
+     },
+     "backspace": {
+      "n": 433,
+      "recall": 0.9653579676674365,
+      "precision": 0.9457013574660633
+     },
+     "enter": {
+      "n": 126,
+      "recall": 0.9285714285714286,
+      "precision": 0.9069767441860465
+     },
+     "words": {
+      "words": 446,
+      "chars": 2424,
+      "lm": 0.6928251121076233,
+      "cer_lm": 0.12128712871287128,
+      "lines": 42,
+      "lines_skipped": 84,
+      "flat_corpora": [
+       "v2"
+      ],
+      "raw": 0.16591928251121077,
+      "cer": 0.3263201320132013,
+      "lm_chars": 0.672645739910314,
+      "cer_lm_chars": 0.12953795379537955
+     },
+     "char_accuracy_lm": 0.8787128712871287,
+     "char_accuracy_raw": 0.6736798679867987
+    }
+   }
+  }
+ },
+ "paper_style": {
+  "scheme": "5-fold stratified by key, keystrokes shuffled across sessions (seed 0)",
+  "setups": {
+   "all sessions, accel": {
+    "sessions": [
+     "owner/atk-20261125-014915-desk",
+     "owner/atk-20261125-015326-desk",
+     "owner/atk-20261125-015748-desk",
+     "owner/atk-20261125-020214-lap",
+     "owner/atk-20261125-183038-lap",
+     "owner/atk-20261125-191607-lap",
+     "owner/atk-20261125-191945-lap",
+     "owner/atk-20261125-192308-lap",
+     "owner/atk-20261125-192659-towel",
+     "owner/atk-20261125-193130-desk",
+     "owner/atk-20261125-193503-desk",
+     "owner/p0-20261124-210125-typing"
+    ],
+    "keystrokes": 17458,
+    "folds": 5,
+    "seeds": 3,
+    "channels": 3,
+    "report": {
+     "overall": {
+      "n": 17458,
+      "top1": 0.40726314583572,
+      "top3": 0.671898270134036,
+      "balanced": 0.3348045858506002,
+      "chance": 0.15299576125558484,
+      "uniform_chance": 0.03225806451612903,
+      "classes": 31,
+      "classes_total": 31
+     },
+     "by_surface": {
+      "desk": {
+       "n": 9990,
+       "top1": 0.3353353353353353,
+       "top3": 0.5973973973973974,
+       "balanced": 0.229242653282631,
+       "chance": 0.15375375375375375,
+       "uniform_chance": 0.03225806451612903,
+       "classes": 31,
+       "classes_total": 31
+      },
+      "lap": {
+       "n": 6300,
+       "top1": 0.516984126984127,
+       "top3": 0.7874603174603174,
+       "balanced": 0.46493407224805344,
+       "chance": 0.1538095238095238,
+       "uniform_chance": 0.03225806451612903,
+       "classes": 31,
+       "classes_total": 31
+      },
+      "towel": {
+       "n": 1168,
+       "top1": 0.4306506849315068,
+       "top3": 0.6857876712328768,
+       "balanced": 0.3550152993395936,
+       "chance": 0.1421232876712329,
+       "uniform_chance": 0.03225806451612903,
+       "classes": 31,
+       "classes_total": 31
+      }
+     },
+     "by_status": {
+      "ok": {
+       "n": 15655,
+       "top1": 0.38843819865857554
+      },
+      "typo": {
+       "n": 90,
+       "top1": 0.32222222222222224
+      },
+      "fixed": {
+       "n": 547,
+       "top1": 0.3180987202925046
+      },
+      "erased": {
+       "n": 167,
+       "top1": 0.41916167664670656
+      },
+      "backspace": {
+       "n": 724,
+       "top1": 0.7527624309392266
+      },
+      "enter": {
+       "n": 275,
+       "top1": 0.7672727272727272
+      }
+     },
+     "backspace": {
+      "n": 724,
+      "recall": 0.7527624309392266,
+      "precision": 0.7152230971128609
+     },
+     "enter": {
+      "n": 275,
+      "recall": 0.7672727272727272,
+      "precision": 0.7403508771929824
+     },
+     "words": {
+      "words": 2001,
+      "chars": 10943,
+      "lm": 0.29535232383808097,
+      "cer_lm": 0.4830485241707027,
+      "lines": 191,
+      "lines_skipped": 84,
+      "flat_corpora": [
+       "v2"
+      ],
+      "raw": 0.029985007496251874,
+      "cer": 0.6246002010417618,
+      "lm_chars": 0.25737131434282856,
+      "cer_lm_chars": 0.5072649182125559
+     },
+     "char_accuracy_lm": 0.5169514758292972,
+     "char_accuracy_raw": 0.37539979895823816
+    }
+   },
+   "gyro sessions, accel": {
+    "sessions": [
+     "owner/atk-20261125-183038-lap",
+     "owner/atk-20261125-191607-lap",
+     "owner/atk-20261125-191945-lap",
+     "owner/atk-20261125-192308-lap",
+     "owner/atk-20261125-192659-towel",
+     "owner/atk-20261125-193130-desk",
+     "owner/atk-20261125-193503-desk"
+    ],
+    "keystrokes": 8212,
+    "folds": 5,
+    "seeds": 3,
+    "channels": 3,
+    "report": {
+     "overall": {
+      "n": 8212,
+      "top1": 0.45896249391134925,
+      "top3": 0.7110326351680467,
+      "balanced": 0.39768287623985293,
+      "chance": 0.14844130540672187,
+      "uniform_chance": 0.03225806451612903,
+      "classes": 31,
+      "classes_total": 31
+     },
+     "by_surface": {
+      "desk": {
+       "n": 2345,
+       "top1": 0.25970149253731345,
+       "top3": 0.4933901918976546,
+       "balanced": 0.1924845040206738,
+       "chance": 0.1373134328358209,
+       "uniform_chance": 0.03225806451612903,
+       "classes": 31,
+       "classes_total": 31
+      },
+      "lap": {
+       "n": 4699,
+       "top1": 0.5560757608001703,
+       "top3": 0.8201745052138752,
+       "balanced": 0.5033841407750959,
+       "chance": 0.15556501383273036,
+       "uniform_chance": 0.03225806451612903,
+       "classes": 31,
+       "classes_total": 31
+      },
+      "towel": {
+       "n": 1168,
+       "top1": 0.4683219178082192,
+       "top3": 0.708904109589041,
+       "balanced": 0.3832619923494486,
+       "chance": 0.1421232876712329,
+       "uniform_chance": 0.03225806451612903,
+       "classes": 31,
+       "classes_total": 31
+      }
+     },
+     "by_status": {
+      "ok": {
+       "n": 7161,
+       "top1": 0.4400223432481497
+      },
+      "typo": {
+       "n": 65,
+       "top1": 0.3384615384615385
+      },
+      "fixed": {
+       "n": 328,
+       "top1": 0.3384146341463415
+      },
+      "erased": {
+       "n": 99,
+       "top1": 0.43434343434343436
+      },
+      "backspace": {
+       "n": 433,
+       "top1": 0.7829099307159353
+      },
+      "enter": {
+       "n": 126,
+       "top1": 0.8174603174603174
+      }
+     },
+     "backspace": {
+      "n": 433,
+      "recall": 0.7829099307159353,
+      "precision": 0.7566964285714286
+     },
+     "enter": {
+      "n": 126,
+      "recall": 0.8174603174603174,
+      "precision": 0.7803030303030303
+     },
+     "words": {
+      "words": 446,
+      "chars": 2424,
+      "lm": 0.44170403587443946,
+      "cer_lm": 0.33127062706270627,
+      "lines": 42,
+      "lines_skipped": 84,
+      "flat_corpora": [
+       "v2"
+      ],
+      "raw": 0.0515695067264574,
+      "cer": 0.5437293729372937,
+      "lm_chars": 0.37668161434977576,
+      "cer_lm_chars": 0.3696369636963696
+     },
+     "char_accuracy_lm": 0.6687293729372937,
+     "char_accuracy_raw": 0.45627062706270627
+    }
+   },
+   "gyro sessions, accel+gyro": {
+    "sessions": [
+     "owner/atk-20261125-183038-lap",
+     "owner/atk-20261125-191607-lap",
+     "owner/atk-20261125-191945-lap",
+     "owner/atk-20261125-192308-lap",
+     "owner/atk-20261125-192659-towel",
+     "owner/atk-20261125-193130-desk",
+     "owner/atk-20261125-193503-desk"
+    ],
+    "keystrokes": 8212,
+    "folds": 5,
+    "seeds": 3,
+    "channels": 6,
+    "report": {
+     "overall": {
+      "n": 8212,
+      "top1": 0.7676570871894788,
+      "top3": 0.9372868972235753,
+      "balanced": 0.7192816252658508,
+      "chance": 0.14844130540672187,
+      "uniform_chance": 0.03225806451612903,
+      "classes": 31,
+      "classes_total": 31
+     },
+     "by_surface": {
+      "desk": {
+       "n": 2345,
+       "top1": 0.7492537313432835,
+       "top3": 0.9304904051172708,
+       "balanced": 0.7008621877603658,
+       "chance": 0.1373134328358209,
+       "uniform_chance": 0.03225806451612903,
+       "classes": 31,
+       "classes_total": 31
+      },
+      "lap": {
+       "n": 4699,
+       "top1": 0.7884656309853161,
+       "top3": 0.9470100021281124,
+       "balanced": 0.7424052013174796,
+       "chance": 0.15556501383273036,
+       "uniform_chance": 0.03225806451612903,
+       "classes": 31,
+       "classes_total": 31
+      },
+      "towel": {
+       "n": 1168,
+       "top1": 0.7208904109589042,
+       "top3": 0.9118150684931506,
+       "balanced": 0.6570343642709328,
+       "chance": 0.1421232876712329,
+       "uniform_chance": 0.03225806451612903,
+       "classes": 31,
+       "classes_total": 31
+      }
+     },
+     "by_status": {
+      "ok": {
+       "n": 7161,
+       "top1": 0.757017176372015
+      },
+      "typo": {
+       "n": 65,
+       "top1": 0.7846153846153846
+      },
+      "fixed": {
+       "n": 328,
+       "top1": 0.6707317073170732
+      },
+      "erased": {
+       "n": 99,
+       "top1": 0.6868686868686869
+      },
+      "backspace": {
+       "n": 433,
+       "top1": 0.9745958429561201
+      },
+      "enter": {
+       "n": 126,
+       "top1": 0.9682539682539683
+      }
+     },
+     "backspace": {
+      "n": 433,
+      "recall": 0.9745958429561201,
+      "precision": 0.9745958429561201
+     },
+     "enter": {
+      "n": 126,
+      "recall": 0.9682539682539683,
+      "precision": 0.9606299212598425
+     },
+     "words": {
+      "words": 446,
+      "chars": 2424,
+      "lm": 0.8116591928251121,
+      "cer_lm": 0.05981848184818482,
+      "lines": 42,
+      "lines_skipped": 84,
+      "flat_corpora": [
+       "v2"
+      ],
+      "raw": 0.26681614349775784,
+      "cer": 0.22524752475247525,
+      "lm_chars": 0.7847533632286996,
+      "cer_lm_chars": 0.06518151815181518
+     },
+     "char_accuracy_lm": 0.9401815181518152,
+     "char_accuracy_raw": 0.7747524752475248
+    }
+   }
+  }
+ }
+}

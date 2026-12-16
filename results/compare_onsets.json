@@ -1,0 +1,13 @@
+{
+  "note": "317 tap key-downs typed live with kt-keytap and kt-hidtime running together (MacBook Air M5, macOS 26). HID onsets = every non-pointer HIDIdleTime reset (keytremor/hidtime.py kind='key'); errors are after removing the median offset. The same run scored with down/up classification ('keydown' only) gave recall 0.243.",
+  "tap_keydowns": 317,
+  "hid_onsets": 317,
+  "recall": 0.997,
+  "precision": 0.997,
+  "match_window_ms": 50.0,
+  "abs_err_after_offset_p95_ms": 2.85,
+  "abs_err_after_offset_max_ms": 4.42,
+  "within_1ms": 0.842,
+  "hid_resets_total": 321,
+  "hid_resets_by_kind_argmin": {"keydown": 77, "keyup": 240, "pointer": 4}
+}

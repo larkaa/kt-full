@@ -1,0 +1,122 @@
+Kx7#pLq2!vB9
+Passw0rd-2026?
+~/Dev/kt.src:42
+--flag=value_9
+"quoted: text, ok"
+€£µ 42% x^2
+Noël,73;Hôtel
+cœur+œil=bœuf
+Æther_æ_ÿ0x0C
+0x38:0xFF:1e-3
+Mac17,3/M5/26.6.2
+kt-imu --probe|tee
+keytremor:shield@1
+{noise|burst|decoy}
+[desk|lap|towel]
+<typist>/<session>
+800Hz-130ms-20Hz
+±0.03g ±2.85ms
+0.9°/s 45° 1e-3
+m/s² R²=0.91 g²
+«teach it» «play»
+¨ then i gives ï
+¤¤¤¤ Pa¤¤¤¤d-2026?
+éÆæÿœ«»§¤°±²€£µ
+clé.réseau;café,0
+être_ou_n'avoir?
+l'île@noël:82,12
+coût~sûr~mûr#42
+faïence$Taïti%7
+Gödel^Köln|Björk
+nœud:œuvre&cœur
+Ysaÿe/Saint-Saëns
+ex æquo sub ægide
+Ætna Æther Æon 0xC6
+tempête fenêtre ê
+âpre tâche château
+où? où! où... non
+brûler flûte coût
+connaître le maître
+aiguë ambiguë haïr
+kVK_SHIFT=0x38!
+HIDIdleTime:400kHz
+IOHIDSystem#IOKit
+CGEventSource$22
+AXIsProcessTrusted
+mach_absolute_time
+--layout=fr-azerty
+-f azerty -k 5 --
+python@3.12 numpy1
+git@github.com/ds
+https://x.io/kt#1
+ssh -T git@h:22/=
+$ rm -rf ~/.key/
+% grep -n '[^ ]$'
+awk 'NR>76 {p $0}'
+sed -e 's/\t//g'
+printf '%s\n' 'éÆ'
+jq -r '.layout|"k"'
+cmp <(git show a) b
+echo "FAIL! retrain"
+WARN! rate<800Hz
+FATAL! errno=16!
+INFO 1e-3 g rms;
+2026-11-26T04:17:18
+04:17:19+00:00 UTC
+seed=7 folds=all
+top-1:67.9% top3:88.3%
+CER 12.1% (n=2400)
+p(k|window)<0.01
+LM_WEIGHT*log P(w)
+data/*/*.csv:42
+imu.bin keys.csv
+hid.csv meta.json
+v3-tech.txt v4-pw
+{ "k": 5, "ok": 1 }
+[0, 1] [41 %, 91 %]
+\0 \x20 \\ \t \n
+aB3$dE5&fG7*hI9(
+Jk1@Lm2#Np3$Qr4%
+St5^Uv6&Wx7*Yz8(
+0jK1lM2n3oP4qR5s
+T!uV2wX3yZ4!aB5c
+6D@7eF#8gH$9iJ%k
+L^1mN&2oP*3qR(4s
+5tU)6vW[7xY]8zA{
+B|9cD\e1`2fG3~hI
+Jk4"lM5'nO6?pQ7!
+rS8<tU9>vW0?xY1.
+zZ2,3aA4;5bB6:7cC
+8dD_9eE+0fF=gG*
+HhI`jJ~kK|lL\mM
+nN{oO}pP<qQ>rR?
+sS:tT;uU'vV"wW!
+xX#yY$zZ%0A^1B&
+€50 £1.20 µ250 §7
+±3 ms 2.85 ms 4.4
+45° 0.9°/s 1e-3 g
+2² = 4 R² = 0.91
+«Et Tu, MacBook?»
+ÿ 0xFF œ 0x9C æ 0
+Æ 0xC6 é 0xE9 € 0x80
+¨ 0xA8 ¤ 0xA4 ° 0
+± 0xB1 ² 0xB2 § 0
+« 0xAB » 0xBB µ 0
+£ 0xA3 ï 0xEF ô 0
+reçu ça; à 1789
+père&mère: dès!
+être là, pas çà
+où? là-dedans, â
+coût sûr mûr où
+nœud bœuf sœur ï
+aiguë ambiguë haïr
+Gödel Köln, ô tôt
+Ysaÿe: ÿ et ï encore
+Æon Ætna: ex æquo
+«quoi?» «où?» ê
+QWERTY QWERTZ Vx
+Zx8Vq7 Jk4Fm1
+`tab` `dead` `key`
+¨ ¨ ¨ then i: ï
+€ £ µ § ± ² ° ¨
+æther 0xE6 Æ 0xC6

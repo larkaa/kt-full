@@ -1,0 +1,273 @@
+KEYTREMOR TECHNICAL NOTE 3: THE MOTION SENSOR SIDE CHANNEL
+
+Revision 3, 2026-11-26T04:17:18+00:00, K. Kuc (k.kuc@example.org,
+@kt-project), Zenodo DOI 10.5281/zenodo.0000042, Xcode 26.2, Mac17,3, a
+MacBook Air M5 on macOS 26.6.2. One typist, 17,458 keystrokes, 12 sessions.
+Every figure below comes out of results/attack.json by way of
+scripts/report_attack.py; none is estimated. Sections are cited as §1 to
+§12.
+
+1. SCOPE
+
+The attack is not ours: BRUTUS, "Et Tu, MacBook?" (arXiv 2609.21569),
+described it first and shipped no code; keytremor is an independent
+implementation, published so the risk can be measured in the open; see issue
+12, PR 19 and docs/disclosure.md.
+
+The attacker is ordinary code running as you: an app, a script, a wheel
+pulled in by pip. On macOS 26.6.2 it reads the built-in accelerometer and
+gyroscope 800 times a second with no entitlement, no prompt, no row in
+Privacy & Security, no menu bar indicator. It cannot read the keyboard and
+does not need to.
+
+2. SENSOR ACCESS
+
+Apple Silicon MacBooks carry a 6 axis IMU on the logic board. CoreMotion
+hands it out through CMMotionManager; the Swift helpers in swift/*.swift
+read the IOHIDDevice report directly. Three accelerometer axes come back in
+g, with 1 g = 9.80665 m/s², three gyroscope axes in °/s. An hour of
+listening is ~82 MB of float32, training takes ~10 s on the GPU at ~3 % of
+one core, and nothing is gated: AXIsProcessTrusted() stays false. A
+keystroke moves the chassis by 0.03 ± 0.01 g peak, 0.30 ± 0.10 m/s², and
+twists it by 0.5 ± 0.2 °/s, up to 0.9 °/s on the space bar and 0.02 °/s on a
+light tap, against a floor near 1e-3 g rms and 2e-2 °/s rms.
+
+3. KEYSTROKE ONSETS WITHOUT A PERMISSION PROMPT
+
+HIDIdleTime is an IOHIDSystem registry property, an integer count of
+mach_absolute_time ticks since the last HID event, readable by any process
+through IORegistryEntryCreateCFProperty. It touches neither Input Monitoring
+nor Accessibility: no prompt, nothing to revoke.
+
+The kt-hidtime helper polls it some 400,000 times a second (0.4 MHz), treats
+every reset as a candidate event, and drops resets that coincide with
+pointer motion. Releasing a key almost never resets the counter here, so
+each surviving reset is a key-down, and the poll loop wakes every ~40 µs.
+Over 317 key-downs against the keyboard tap (scripts/compare_onsets.py):
+99.7 % recall, 99.7 % precision, 84 % of onsets within 1 ms of the
+keyboard's stamp, 95 % within 2.85 ms ± 0.4, worst 4.4 ms.
+
+4. THE 130 MS WINDOW
+
+A window is cut 20 ms before and 110 ms after each key-down: 130 ms, 104
+samples per channel at 800 Hz, 624 samples over six channels, 2,496 bytes at
+float32. Every session is resampled onto that grid and high-passed at 20 Hz
+to drop the static gravity term.
+
+The default alignment centres the window on the HID key-down; align="onset"
+centres it on the first IMU sample in [-30, +15] ms whose 3 ms RMS reaches
+half that range's peak. Each channel is then divided by that session's own
+high-passed standard deviation, which is unsupervised and so legal.
+
+5. THE CLASSIFIER AND ITS TOP-k LIST
+
+The model is a small residual CNN over the raw window. Nested model
+selection over the 12 accelerometer-only sessions picked it most often,
+reaching 33.4 % top-1 and 41.9 % character accuracy; the gyroscope axes lift
+top-1 to 67.9 % and top-3 to 88.3 %.
+
+The classifier never emits text. It emits p(k | window) over [0, 1], p <
+0.01 pruned, and the decoder consumes the top-k list, k = 5 by default (k <
+5 costs accuracy), so the language model can pay for a wrong first guess.
+That choice is worth some 20 points: 67.9 % top-1 becomes 87.9 % character
+accuracy after decoding. Per-class recall spans [41 %, 91 %]; the classes
+for ², £, µ and € sit near 12 %, which is why §9 exists.
+
+6. LANGUAGE MODEL DECODING
+
+The decoder is a beam search over the top-k lists plus a word level dynamic
+program in `wordbeam.py`. It is told how many keys were pressed and where
+each Enter fell, not where the spaces are: a delimiter goes where the
+classifier gives the space or period class real probability. Each letter
+span [i, j) is scored against every listed word of that length:
+
+    word score = sum log p(classifier) + LM_WEIGHT * log P(word)
+
+P(word) is a unigram frequency from corpus/words.txt (174 kB, four
+public-domain Project Gutenberg books) mixed with a character model;
+backspace is its own class, so the decoder can undo a key it committed.
+
+7. EVALUATION PROTOCOL AND HEADLINE NUMBERS
+
+Every number is leave-one-session-out: each session is tested by a model
+trained on that typist's other sessions, so the test session differs in
+surface and posture from training.
+
+    channels        top-1   top-3   chars after LM   CER
+    accel only      38.4 %  63.9 %      55.4 %      44.6 %
+    accel + gyro    67.9 %  88.3 %      87.9 %      12.1 %
+    blind guess      3.2 %   9.7 %         -          -
+
+The gyro row uses the 7 sessions that recorded it: 8,212 keystrokes, 4 on a
+lap, 2 on a desk, 1 on a towel. Per-surface top-1 runs 70.8 % on a desk,
+70.0 % on a lap, 53.5 % on a towel.
+
+8. THE FULL AZERTY CLASS SET
+
+The first model had 31 classes: a to z, space, period, comma, Enter and
+backspace. Enough for prose, useless for a password. The extension covers
+the whole keyboard as the Mac French layout types it, and it changes what a
+class means: a class is the character a key-down produces, not the position
+of the key. Keycodes stay physical, so keycode 0 is "a" on QWERTY and "q" on
+AZERTY.
+
+QWERTY, QWERTZ and AZERTY agree on the middle row and disagree on the outer
+two, so QWERTY labels are wrong for a QWERTZ or AZERTY typist on every one
+of those keys, down to the letter q. The remaps that matter on the Mac
+French board:
+
+    kVK_ANSI_A (0,  0x00) types q    kVK_ANSI_Q (12, 0x0C) types a
+    kVK_ANSI_Z (6,  0x06) types w    kVK_ANSI_W (13, 0x0D) types z
+    kVK_ANSI_J (38, 0x26) types j    kVK_ANSI_M (46, 0x2E) types ,
+    kVK_ANSI_SEMICOLON (41, 0x29) m  kVK_ANSI_PERIOD (47, 0x2F) : or /
+
+The French number row types & é " ' ( - è _ ç à bare and 1 2 3 4 5 6 7 8 9 0
+with shift, so every digit is a two-key event and the shift bit is not
+optional: kVK_SHIFT is keycode 56, 0x38 in hex, and becomes a class in its
+own right. Keycode 43 types ; bare and . shifted, so it is scored as the
+period class. The key that types a backtick on QWERTY types ² on the French
+layout; a name like Ætna still needs Æ; shift on the dash key gives ^,
+itself a dead key.
+
+The Option layer carries the third string on each key: € on Option+E, µ on
+Option+M, œ on Option+Y, « on Option+X, the dead diaeresis ¨ on Option+U. £
+and € are classes a French typist reaches nowhere else, and a UK board puts
+£ on shift-3. Dead keys are the hard part: ^ then e gives ê, ^ then i gives
+î, ^ then u gives û, ` then a gives à, ¨ then e gives ë, ¨ then i gives ï, ¨
+then o gives ö, ¨ then y gives ÿ, ¨ then space gives a bare ¨, the cedilla
+under c gives ç.
+
+9. CHARACTER SET, ACCENTS AND ENCODING
+
+Corpus files are plain UTF-8, LF endings, no tabs, no trailing space, at
+most 76 columns. The accented classes are not decoration: a typist writing
+French reaches them constantly. Below, the words the corpus leans on and the
+code points the encoder must survive.
+
+    char  Latin-1  UTF-8     words
+    é     0xE9     c3 a9     clé, réseau, révision, données, café
+    è     0xE8     c3 a8     après, père, mère, dès, numéro
+    ê     0xEA     c3 aa     être, même, fenêtre, prêtre, tempête
+    ë     0xEB     c3 ab     Noël, naïf, haïr, aiguë, ambiguë
+    à     0xE0     c3 a0     déjà, voilà, caméra, là, à propos
+    â     0xE2     c3 a2     âge, âme, tâche, château, âpre
+    ç     0xE7     c3 a7     ça, français, reçu, façon, leçon
+    ù     0xF9     c3 b9     où, là où, c'est où, au point où, partout où
+    û     0xFB     c3 bb     coût, sûr, mûr, flûte, brûler, dûment
+    î     0xEE     c3 ae     île, maître, connaître, abîme, traître
+    ï     0xEF     c3 af     naïf, haïr, égoïste, faïence, Taïti
+    ô     0xF4     c3 b4     hôtel, hôpital, rôle, tôt, grâce, nôtre
+    ö     0xF6     c3 b6     Noël, Gödel, Köln, Löwdin, Göteborg
+    œ     none     c5 93     nœud, œuvre, cœur, sœur, œil, bœuf
+    æ     0xE6     c3 a6     ex æquo, Cæsar, cæsium, sub ægide
+    Æ     0xC6     c3 86     Ætna, Æther, Æon, Cæsar: Æ and æ are ligatures
+    ÿ     0xFF     c3 bf     Ysaÿe; ÿ is the last printable slot of Latin-1
+
+The Option layer and the odd corners of Latin-1 follow the same rule:
+
+    char  Latin-1  UTF-8     where it comes from
+    €     none     e2 82 ac  Option+E; cp1252 0x80, not Latin-1; costs €0
+    £     0xA3     c2 a3     UK shift-3; a £1.20 line, £ vs €, no bare £
+    µ     0xB5     c2 b5     Option+M; 250 µs, 40 µg, ~2 µm flex, µs jitter
+    §     0xA7     c2 a7     the section sign, see §5, §11 and §12
+    °     0xB0     c2 b0     degree, 0.9 °/s peak, a 45 ° tilt, 0.02 °/s
+    ±     0xB1     c2 b1     plus or minus: ±3 ms, ±5 %, 0.03 ± 0.01 g
+    ²     0xB2     c2 b2     the ² key, R² = 0.91, m/s², g², 2² = 4
+    «     0xAB     c2 ab     opening guillemet, «teach it», «who reads?»
+    »     0xBB     c2 bb     closing guillemet, «sensor-only», «play»
+    ¨     0xA8     c2 a8     dead diaeresis: ¨ then y gives ÿ, then o ö
+    ¤     0xA4     c2 a4     currency sign, the mask Pa****d, *** hidden
+
+Two French prompt lines carry the same classes in context: "L'île de Noël a
+vu le maître connaître l'âge d'un hôpital après la tempête, là où le coût
+est sûr" and "La mère d'Ysaÿe, naïve et ambiguë, a lu l'œuvre de Gödel à
+côté du bœuf, là où il veut bien, quoi qu'on en dise". French quotes with «
+and », both keys of their own on AZERTY, so prompts are quoted that way:
+«who reads?», «Et Tu, MacBook?» and the pair «play». The layout tests carry
+one probe string that touches every hard class:
+
+    éèçàù§°±²£ 0x38 1e-3 ~3 ms
+
+It is typed, stored as UTF-8, and compared byte for byte with the typed-char
+column of `keys.csv`. ASCII punctuation matters just as much, being what a
+shell line and a JSON record are made of: \n, \t, \\, \x20, and the screen
+^[a-z0-9 .,]+$ a corpus file must pass.
+
+10. DEFENSES: WHO READS, AND THE SHIELD
+
+Detection comes first: keytremor whoreads lists every process holding the
+motion sensor open, with PID and executable path, no root needed. It answers
+"who reads?" but not "am I being read now?".
+
+Jamming comes second: keytremor shield drives the trackpad's haptic motor
+while you type, in one of four modes {noise, burst, decoy, sync}, in
+keytremor/shield/{noise,burst,decoy,sync}.py. Strength is clamped and the
+motor is capped at a 50 % duty cycle; keytremor stop, or ^C, kills it.
+
+The only defense with a guarantee behind it is macOS secure input: a focused
+password field is protected from a keyboard tap. For logs, keytremor masks a
+secret by replacing each hidden character with an asterisk, so a captured
+password is
+written Pa****d-2026? and the shape, not the content, survives.
+
+11. COMMAND REFERENCE
+
+These lines produced this note; they assume .venv/bin is on PATH, the Xcode
+command line tools (xcode-select --install), and Apple's /usr/bin/python3
+(3.9) replaced by `brew install python@3.12`, like numpy@1.26.4 and
+torch@2.3. Clone with git clone git@github.com:ds-kimi/keytremor.git.
+
+    $ keytremor record --corpus=v3-tech --layout=fr-azerty --k=5 \
+        --window=130ms --pre=20 --post=110 --rate=800 --seed=7 \
+        --surface=[desk|lap|towel] --out=data/<typist>/<session>/imu.bin
+    $ bin/kt-imu --probe | tee probe.txt
+    $ keytremor play --sensor-only 2>/dev/null | tee play.log
+    $ keytremor eval --folds session --seed 7 > eval.json 2>&1
+    $ keytremor eval --fail-under=0.8 || echo "FAIL! retrain"
+    $ keytremor whoreads --watch 1 | grep -v '^kt-'
+    $ xcode-select -p   # /Applications/Xcode.app/Contents/Developer
+    $ keytremor shield --modes={noise|burst|decoy|sync} &
+    $ keytremor stop && rm -rf ~/.keytremor/logs/*.json
+    $ pip install keytremor@latest            # 0 = OK!
+    $ jq -r .layout data/*/*/meta.json        # JSON, not INI
+
+Exit status is 0 on success, 1 on a usage error, 3 when the sensor cannot be
+opened. Logs go to ~/.keytremor/ as JSON lines, beside the recordings in
+data/<typist>/<session>/, so the glob data/*/*.csv matches every trace on
+disk. A log line looks like this:
+
+    2026-11-26T04:17:18  WARN!  rate 780 Hz < 800 Hz  (dev 0x38)
+    2026-11-26T04:17:19  FATAL! gyro != imu.bin (errno 16) -- abort!
+    2026-11-26T04:17:21  INFO   1e-3 g rms; 0.9 °/s peak; ±3 ms skew
+
+The fold from keycode to class is where shift, Option and the dead keys
+land:
+
+    SHIFT  = {";": ".", ",": "?", ":": "/"}         # kVK_SHIFT = 0x38, 0x39
+    OPTION = {"E": "€", "M": "µ", "Y": "œ", "X": "«", "U": "¨"}
+    def label(code: int, layout: str, shift: bool) -> str | None:
+        base = LAYOUTS[layout].get(code)   # physical key -> char, or None
+        return SHIFT.get(base, base) if shift else base   # != None on a key
+
+A session's `meta.json` is one JSON record, and the class names in that JSON
+are what v4-pw.txt trains:
+
+    { "layout": "fr-azerty", "rate": 800, "k": 5, "seed": 7, "ok": true }
+
+12. LIMITS, AND HOW TO REPRODUCE A NUMBER
+
+Check the corpus first: v1.txt is frozen forever, v2.txt is word salad from
+scripts/build_v2.py and is never scored for CER, and the two new files, for
+a QWERTY or AZERTY typist alike, train the classes English prose never
+reaches. Screen them before committing:
+
+    $ grep -n '[^ ]$' corpus/v3-tech.txt        # no trailing space
+    $ grep -oE '[A-Z]{2,}' corpus/*.txt | sort -u | wc -l   # acronyms
+    $ awk 'length($0) > 76 { print NR": "$0 }' corpus/*.txt
+    $ printf '%s\n' 'éÆæÿ' | wc -m              # 4 chars, 10 bytes
+    $ cmp <(git show HEAD:corpus/v1.txt) corpus/v1.txt && echo v1 OK!
+
+Then re-run the fold loop with the same seeds and diff the JSON. If your
+top-1 differs by more than 1 point the difference is in the data, not the
+model: check the measured rate against 800 Hz, then ask (why?) on the issue
+tracker, CC @ds-kimi, and compare with BRUTUS, arXiv 2609.21569.
